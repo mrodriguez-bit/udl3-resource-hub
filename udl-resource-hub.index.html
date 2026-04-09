@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UDL Guild Resource Hub — UNSW Business School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  /* ── UNSW 2026 Design System ─────────────────────────────────── */
+  :root {
+    --black:     #1a1a1a;
+    --yellow:    #FFD100;
+    --yellow-lt: #FFF3B0;
+    --yellow-dk: #C8A400;
+    --white:     #FFFFFF;
+    --grey-90:   #222222;
+    --grey-70:   #4A4A4A;
+    --grey-50:   #7C7C7C;
+    --grey-20:   #E8E8E8;
+    --grey-10:   #F5F5F5;
+    --red:       #E4002B;
+    --teal:      #00A3A1;
+    --navy:      #0F1D2B;
+    --tag-pp1:   #005FAA; /* UDL/equity – deep blue */
+    --tag-pp2:   #7A2079; /* cultural/emotional – purple */
+    --tag-pp3:   #2A7B3C; /* societal impact – green */
+    --tag-pp4:   #BF6A00; /* indigenous knowledges – ochre */
+    --tag-pp5:   #B8002D; /* future skills – red */
+    --tag-pp6:   #006072; /* lifelong learning – teal-dark */
+    --tag-pp7:   #005FAA; /* learner-centred – blue */
+    --tag-pp8:   #3A3A8C; /* evidence-informed – indigo */
+    --radius:    4px;
+    --transition: 180ms ease;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  /* ── LAYOUT ───────────────────────────────────────────────────── */
+  .page-wrapper {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ───────────────────────────────────────────────────── */
+  header {
+    background: var(--black);
+    border-bottom: 4px solid var(--yellow);
+    padding: 0;
+  }
+
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  /* UNSW Arc logo SVG */
+  .logo-arc {
+    width: 48px;
+    height: 48px;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo-text .uni {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+
+  .logo-text .school {
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .divider-v {
+    width: 1px;
+    height: 44px;
+    background: rgba(255,255,255,0.2);
+    flex-shrink: 0;
+  }
+
+  .hub-title {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .hub-title span {
+    color: var(--yellow);
+  }
+
+  .header-badge {
+    margin-left: auto;
+    background: var(--yellow);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* ── CONTROL BAR ──────────────────────────────────────────────── */
+  .control-bar {
+    background: var(--grey-90);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 18px 32px;
+  }
+
+  .control-bar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .control-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    white-space: nowrap;
+  }
+
+  .pp-select-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 260px;
+    max-width: 520px;
+  }
+
+  .pp-select {
+    width: 100%;
+    background: var(--black);
+    color: var(--white);
+    border: 2px solid var(--yellow);
+    border-radius: var(--radius);
+    padding: 10px 44px 10px 14px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    appearance: none;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+    outline: none;
+  }
+
+  .pp-select:focus {
+    border-color: var(--white);
+    background: #111;
+  }
+
+  .pp-select option {
+    background: #1a1a1a;
+    color: #fff;
+    font-weight: 400;
+  }
+
+  .select-arrow {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--yellow);
+  }
+
+  .search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    max-width: 320px;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius);
+    padding: 10px 14px 10px 38px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color var(--transition);
+  }
+
+  .search-input::placeholder { color: rgba(255,255,255,0.3); }
+  .search-input:focus { border-color: var(--yellow); }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.35);
+    pointer-events: none;
+  }
+
+  .result-count {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    white-space: nowrap;
+    margin-left: auto;
+  }
+
+  .result-count strong {
+    color: var(--yellow);
+    font-weight: 700;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all var(--transition);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-yellow {
+    background: var(--yellow);
+    color: var(--black);
+  }
+
+  .btn-yellow:hover {
+    background: var(--yellow-dk);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255,209,0,0.3);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+    border-color: rgba(255,255,255,0.4);
+  }
+
+  .btn-danger {
+    background: transparent;
+    color: #f87171;
+    border: 1px solid rgba(248,113,113,0.35);
+  }
+
+  .btn-danger:hover {
+    background: rgba(248,113,113,0.1);
+  }
+
+  /* ── MAIN CONTENT ─────────────────────────────────────────────── */
+  .main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px;
+    width: 100%;
+  }
+
+  /* ── PP DESCRIPTION BANNER ─────────────────────────────────────── */
+  .pp-banner {
+    background: linear-gradient(135deg, rgba(255,209,0,0.12) 0%, rgba(255,209,0,0.04) 100%);
+    border: 1px solid rgba(255,209,0,0.25);
+    border-left: 4px solid var(--yellow);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .pp-banner-code {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--yellow);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 48px;
+  }
+
+  .pp-banner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pp-banner-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,209,0,0.7);
+  }
+
+  .pp-banner-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  /* ── RESOURCE GRID ────────────────────────────────────────────── */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 16px;
+  }
+
+  /* ── RESOURCE CARD ────────────────────────────────────────────── */
+  .resource-card {
+    background: var(--grey-90);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    animation: fadeSlide 0.25s ease both;
+  }
+
+  .resource-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,209,0,0.35);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  .card-accent {
+    height: 3px;
+    background: var(--yellow);
+    flex-shrink: 0;
+  }
+
+  .card-body {
+    padding: 18px 20px 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-id {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.35;
+  }
+
+  .card-summary {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  /* ── PP TAGS ──────────────────────────────────────────────────── */
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .pp-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 3px 7px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: opacity var(--transition), transform var(--transition);
+    white-space: nowrap;
+  }
+
+  .pp-tag:hover {
+    opacity: 0.8;
+    transform: scale(0.97);
+  }
+
+  .pp-tag.pp1 { background: rgba(0,95,170,0.25); color: #60A5FA; border: 1px solid rgba(0,95,170,0.45); }
+  .pp-tag.pp2 { background: rgba(122,32,121,0.25); color: #E879F9; border: 1px solid rgba(122,32,121,0.45); }
+  .pp-tag.pp3 { background: rgba(42,123,60,0.25); color: #4ADE80; border: 1px solid rgba(42,123,60,0.45); }
+  .pp-tag.pp4 { background: rgba(191,106,0,0.25); color: #FBB040; border: 1px solid rgba(191,106,0,0.45); }
+  .pp-tag.pp5 { background: rgba(184,0,45,0.25); color: #F87171; border: 1px solid rgba(184,0,45,0.45); }
+  .pp-tag.pp6 { background: rgba(0,96,114,0.25); color: #67E8F9; border: 1px solid rgba(0,96,114,0.45); }
+  .pp-tag.pp7 { background: rgba(0,95,170,0.25); color: #93C5FD; border: 1px solid rgba(0,95,170,0.45); }
+  .pp-tag.pp8 { background: rgba(58,58,140,0.25); color: #A5B4FC; border: 1px solid rgba(58,58,140,0.45); }
+  .pp-tag.pending { background: rgba(255,209,0,0.15); color: var(--yellow); border: 1px solid rgba(255,209,0,0.3); }
+
+  /* ── CARD FOOTER ──────────────────────────────────────────────── */
+  .card-footer {
+    padding: 12px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .status-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .status-badge.approved {
+    background: rgba(42,123,60,0.2);
+    color: #4ADE80;
+    border: 1px solid rgba(42,123,60,0.4);
+  }
+
+  .status-badge.pending {
+    background: rgba(255,209,0,0.15);
+    color: var(--yellow);
+    border: 1px solid rgba(255,209,0,0.3);
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--yellow);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color var(--transition);
+  }
+
+  .card-link:hover { color: var(--white); }
+
+  .card-link.no-link {
+    color: rgba(255,255,255,0.2);
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* ── SELECT PROMPT ────────────────────────────────────────────── */
+  .select-prompt {
+    text-align: center;
+    padding: 80px 20px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .select-prompt .prompt-icon {
+    display: block;
+    font-size: 36px;
+    color: var(--yellow);
+    opacity: 0.4;
+    margin-bottom: 12px;
+    animation: bob 2s ease-in-out infinite;
+  }
+
+  .select-prompt p {
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(6px); }
+  }
+
+  /* ── EMPTY STATE ──────────────────────────────────────────────── */
+  .empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .empty-state .icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .empty-state p {
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── MODAL OVERLAY ────────────────────────────────────────────── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--grey-90);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-top: 4px solid var(--yellow);
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalIn 0.2s ease;
+  }
+
+  .modal-header {
+    padding: 24px 28px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .modal-title {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .modal-title span { color: var(--yellow); }
+
+  .modal-close {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.4);
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+    padding: 0;
+    transition: color var(--transition);
+    flex-shrink: 0;
+  }
+
+  .modal-close:hover { color: var(--white); }
+
+  .modal-body {
+    padding: 0 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* Form fields */
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .field-label .required {
+    color: var(--yellow);
+    margin-left: 3px;
+  }
+
+  .field-input,
+  .field-textarea,
+  .field-select-multi {
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color var(--transition);
+    width: 100%;
+  }
+
+  .field-input:focus,
+  .field-textarea:focus,
+  .field-select-multi:focus {
+    border-color: var(--yellow);
+  }
+
+  .field-input::placeholder,
+  .field-textarea::placeholder {
+    color: rgba(255,255,255,0.25);
+  }
+
+  .field-textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  /* PP checkbox grid */
+  .pp-checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .pp-checkbox-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  .pp-checkbox-item:hover { background: rgba(255,255,255,0.04); }
+
+  .pp-checkbox-item input[type="checkbox"] {
+    accent-color: var(--yellow);
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .pp-checkbox-item.checked {
+    background: rgba(255,209,0,0.08);
+    border-color: rgba(255,209,0,0.3);
+  }
+
+  .pp-checkbox-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.3;
+  }
+
+  .pp-checkbox-label strong {
+    color: var(--yellow);
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  .modal-footer {
+    padding: 0 28px 24px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .field-hint {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.4;
+  }
+
+  /* ── SHAREPOINT PANEL ─────────────────────────────────────────── */
+  .sp-panel {
+    display: none;
+    background: rgba(0,163,161,0.08);
+    border: 1px solid rgba(0,163,161,0.25);
+    border-top: 3px solid var(--teal);
+    border-radius: var(--radius);
+    margin: 0 32px 24px;
+    max-width: 1280px;
+    overflow: hidden;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .sp-panel.open { display: block; }
+
+  .sp-panel-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .sp-panel-header h3 {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .sp-panel-body {
+    padding: 0 20px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .sp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .sp-field label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(0,163,161,0.8);
+    text-transform: uppercase;
+  }
+
+  .sp-field input {
+    background: var(--black);
+    border: 1px solid rgba(0,163,161,0.3);
+    border-radius: var(--radius);
+    color: var(--white);
+    padding: 8px 12px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+    outline: none;
+    transition: border-color var(--transition);
+  }
+
+  .sp-field input:focus { border-color: var(--teal); }
+  .sp-field input::placeholder { color: rgba(255,255,255,0.2); font-size: 11px; }
+
+  .sp-field.full { grid-column: 1 / -1; }
+
+  .sp-save-btn {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .sp-status {
+    font-size: 12px;
+    color: var(--teal);
+  }
+
+  /* ── NOTIFICATION TOAST ───────────────────────────────────────── */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--grey-90);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 4px solid var(--yellow);
+    border-radius: var(--radius);
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    z-index: 200;
+    white-space: nowrap;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────────────────── */
+  footer {
+    background: #111;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 20px 32px;
+  }
+
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .footer-text {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.6;
+  }
+
+  .footer-text strong { color: rgba(255,255,255,0.5); }
+
+  .footer-links {
+    display: flex;
+    gap: 16px;
+  }
+
+  .footer-links a {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color var(--transition);
+  }
+
+  .footer-links a:hover { color: var(--yellow); }
+
+  /* ── ANIMATIONS ───────────────────────────────────────────────── */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .header-inner { padding: 16px 20px; }
+    .control-bar { padding: 14px 20px; }
+    .main { padding: 24px 20px; }
+    .sp-panel { margin: 0 20px 20px; }
+    .hub-title { font-size: 20px; }
+    .resource-grid { grid-template-columns: 1fr; }
+    .pp-checkbox-grid { grid-template-columns: 1fr; }
+    .sp-panel-body { grid-template-columns: 1fr; }
+    .modal-header, .modal-body, .modal-footer { padding-left: 20px; padding-right: 20px; }
+  }
+
+  /* ── FOCUS VISIBLE ────────────────────────────────────────────── */
+  :focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- ── HEADER ──────────────────────────────────────────────────────── -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <!-- UNSW Arc SVG logo -->
+        <svg class="logo-arc" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UNSW Logo">
+          <rect width="100" height="100" fill="#1a1a1a"/>
+          <!-- Simplified UNSW arc mark -->
+          <path d="M20 70 L20 30 L35 30 L35 55 Q35 65 45 65 Q55 65 55 55 L55 30 L70 30 L70 55 Q70 75 45 75 Q20 75 20 70Z" fill="#FFD100"/>
+          <path d="M72 30 L87 30 L75 70 L60 70 Z" fill="#FFD100" opacity="0.6"/>
+        </svg>
+        <div class="logo-text">
+          <span class="uni">UNSW Sydney</span>
+          <span class="school">Business School · Education Design</span>
+        </div>
+      </div>
+      <div class="divider-v" aria-hidden="true"></div>
+      <h1 class="hub-title">UDL Guild <span>Resource Hub</span></h1>
+      <span class="header-badge">UDL 3.0</span>
+    </div>
+  </header>
+
+  <!-- ── SHAREPOINT CONFIG PANEL ─────────────────────────────────────── -->
+  <div class="sp-panel" id="spPanel" role="region" aria-label="SharePoint integration settings">
+    <div class="sp-panel-header" onclick="toggleSP()" tabindex="0" role="button" aria-expanded="true" aria-controls="spPanelBody">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="var(--teal)"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <h3>⚙ SharePoint / Power Automate Integration</h3>
+      <span style="font-size:11px;color:rgba(255,255,255,0.3);margin-left:auto;">Click to collapse</span>
+    </div>
+    <div class="sp-panel-body" id="spPanelBody">
+      <div class="sp-field">
+        <label for="spGetUrl">GET Flow URL (fetch approved resources)</label>
+        <input type="url" id="spGetUrl" placeholder="https://prod-xx.australiasoutheast.logic.azure.com/..." 
+               onchange="saveConfig()" aria-describedby="spGetHint"/>
+        <span id="spGetHint" style="font-size:10px;color:rgba(0,163,161,0.6);">Power Automate → HTTP GET → returns JSON array of approved resources</span>
+      </div>
+      <div class="sp-field">
+        <label for="spSubmitUrl">SUBMIT Flow URL (new resource submission)</label>
+        <input type="url" id="spSubmitUrl" placeholder="https://prod-xx.australiasoutheast.logic.azure.com/..."
+               onchange="saveConfig()" aria-describedby="spSubmitHint"/>
+        <span id="spSubmitHint" style="font-size:10px;color:rgba(0,163,161,0.6);">Power Automate → HTTP POST → appends row with Status=Pending, triggers approval</span>
+      </div>
+      <div class="sp-field">
+        <label for="spApprover">Approver Email(s)</label>
+        <input type="text" id="spApprover" placeholder="Mariana.Rodriguez@unsw.edu.au; Mike.Bogle@unsw.edu.au"
+               value="Mariana.Rodriguez@unsw.edu.au; Mike.Bogle@unsw.edu.au"
+               onchange="saveConfig()"/>
+      </div>
+      <div class="sp-field">
+        <label for="spTableName">Excel Table Name</label>
+        <input type="text" id="spTableName" value="Resources" onchange="saveConfig()"/>
+      </div>
+      <div class="sp-field full">
+        <label for="spSiteUrl">SharePoint Site URL (for direct link)</label>
+        <input type="url" id="spSiteUrl" placeholder="https://unsw.sharepoint.com/sites/UNSWUDLGuild" 
+               onchange="saveConfig()" id="spSiteUrl"/>
+      </div>
+      <div class="sp-save-btn">
+        <button class="btn btn-ghost" onclick="saveConfig(); showToast('⚙ Config saved to browser storage')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save Config
+        </button>
+        <button class="btn btn-ghost" onclick="loadFromSharePoint()" id="spLoadBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+          Load from SharePoint
+        </button>
+        <span class="sp-status" id="spStatus"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONTROL BAR ──────────────────────────────────────────────────── -->
+  <div class="control-bar" role="navigation" aria-label="Filter and search controls">
+    <div class="control-bar-inner">
+      <span class="control-label">Filter by</span>
+      <div class="pp-select-wrapper">
+        <select class="pp-select" id="ppFilter" onchange="applyFilters()" aria-label="Select Pedagogical Principle">
+          <option value="all">All Pedagogical Principles</option>
+          <option value="PP1">PP1 — Universal Design for Learning (UDL)</option>
+          <option value="PP2">PP2 — Cultural &amp; Emotional Dimensions</option>
+          <option value="PP3">PP3 — Societal Impact through Education</option>
+          <option value="PP4">PP4 — Indigenous Knowledges in Curriculum</option>
+          <option value="PP5">PP5 — Future-Focused Skills</option>
+          <option value="PP6">PP6 — Curious, Autonomous Lifelong Learners</option>
+          <option value="PP7">PP7 — Learner-Centred &amp; Connected Education</option>
+          <option value="PP8">PP8 — Evidence-Informed Curriculum &amp; Assessment</option>
+        </select>
+        <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="search-wrapper" id="searchWrapper" style="display:none;">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" type="search" id="searchInput" placeholder="Search resources…" oninput="applyFilters()" aria-label="Search resources"/>
+      </div>
+      <span class="result-count" id="resultCount" aria-live="polite" aria-atomic="true"></span>
+      <button class="btn btn-yellow" onclick="openModal()" aria-label="Submit a new resource">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Resource
+      </button>
+      <button class="btn btn-ghost" onclick="toggleSP()" aria-label="Toggle SharePoint settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 0-14.14 0M4.93 19.07a10 10 0 0 0 14.14 0"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+        SharePoint
+      </button>
+    </div>
+  </div>
+
+  <!-- ── MAIN ─────────────────────────────────────────────────────────── -->
+  <main class="main" id="main" role="main">
+    <!-- PP Banner -->
+    <div class="pp-banner" id="ppBanner" style="display:none;" role="status" aria-live="polite"></div>
+
+    <!-- Cards -->
+    <div class="resource-grid" id="resourceGrid" role="list" aria-label="Resources"></div>
+
+    <!-- Select prompt -->
+    <div class="select-prompt" id="selectPrompt">
+      <span class="prompt-icon" aria-hidden="true">▾</span>
+      <p>Select a Pedagogical Principle above to explore resources</p>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="emptyState" style="display:none;" role="status">
+      <span class="icon" aria-hidden="true">🔍</span>
+      <p>No resources found for this selection.</p>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ───────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        <strong>UNSW Business School · UDL Guild</strong> — Resource Hub aligned to UDL 3.0 and UNSW Pedagogical Principles<br>
+        Resources shown are approved by the UDL Guild. Submissions are reviewed before publication.
+      </div>
+      <div class="footer-links">
+        <a href="#" id="spSiteLink" onclick="openSharePoint(event)">SharePoint Hub</a>
+        <a href="https://www.cast.org/impact/universal-design-for-learning-udl" target="_blank" rel="noopener">CAST UDL 3.0</a>
+        <a href="https://www.unsw.edu.au/business" target="_blank" rel="noopener">UNSW Business</a>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- end page-wrapper -->
+
+<!-- ── SUBMIT MODAL ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Submit a <span>Resource</span></h2>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.5;">
+        Your submission will be reviewed by UDL Guild approvers before appearing here.
+        Resources must align to at least one UNSW Pedagogical Principle.
+      </p>
+      <div class="field-group">
+        <label class="field-label" for="newTitle">Title <span class="required">*</span></label>
+        <input class="field-input" type="text" id="newTitle" placeholder="e.g. CAST UDL Guidelines 3.0" required aria-required="true"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="newSummary">Summary <span class="required">*</span></label>
+        <textarea class="field-textarea" id="newSummary" placeholder="Brief description of the resource and how it supports UDL or the Pedagogical Principles…" required aria-required="true"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="newLink">Link / URL</label>
+        <input class="field-input" type="url" id="newLink" placeholder="https://…"/>
+        <span class="field-hint">Paste a full URL, DOI, SharePoint link or ISBN if no URL is available.</span>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="newSubmitter">Your Name <span class="required">*</span></label>
+        <input class="field-input" type="text" id="newSubmitter" placeholder="First Last" required aria-required="true"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Pedagogical Principles <span class="required">*</span></label>
+        <span class="field-hint" style="margin-bottom:6px;">Select all that apply. At least one is required.</span>
+        <div class="pp-checkbox-grid" id="ppCheckboxGrid">
+          <!-- injected by JS -->
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-yellow" onclick="submitResource()" id="submitBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Submit for Review
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ────────────────────────────────────────────────────────── -->
+<div class="toast" id="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════════════════ -->
+<script>
+/* ── DATA ──────────────────────────────────────────────────────────── */
+const PP_DEFINITIONS = [
+  { code: 'PP1', short: 'UDL', full: 'Implementation of Universal Design for Learning (UDL) for inclusive, equitable, and flexible learning' },
+  { code: 'PP2', short: 'Cultural & Emotional', full: 'Prioritising cultural and emotional dimensions of learning' },
+  { code: 'PP3', short: 'Societal Impact', full: 'Societal impact through education' },
+  { code: 'PP4', short: 'Indigenous Knowledges', full: 'Embedding Indigenous Knowledges in curriculum' },
+  { code: 'PP5', short: 'Future Skills', full: 'Development of future-focused skills' },
+  { code: 'PP6', short: 'Lifelong Learners', full: 'Foster curious, autonomous lifelong learners' },
+  { code: 'PP7', short: 'Learner-Centred', full: 'Learner-centred, contextualised, and connected education' },
+  { code: 'PP8', short: 'Evidence-Informed', full: 'Use of evidence-informed curriculum and assessment practice' },
+];
+
+/* Parse the raw PP Themes strings from the Excel data */
+function parsePPs(raw) {
+  if (!raw) return [];
+  return [...new Set(
+    raw.split(/[;#\n\\n]+/)
+       .map(s => s.trim())
+       .filter(s => s.length > 0)
+       .map(s => {
+         const m = s.match(/PP\d/);
+         return m ? m[0] : null;
+       })
+       .filter(Boolean)
+  )];
+}
+
+/* Initial seeded data from Excel */
+const SEED_RESOURCES = [
+  { id:'RES-0001', title:'Connecting Indigenous Pedagogies to UDL', summary:'UDL aligns with Indigenous pedagogies by supporting diverse ways of engaging, representing, and expressing learning, enabling practices such as place-based, relational, and experiential approaches that reflect Indigenous knowledge systems.', link:'https://www.saskoer.ca/universaldesign/chapter/5-4-connecting-indigenous-pedagogies-to-udl/', pps:['PP4','PP2','PP1','PP3'], status:'Approved' },
+  { id:'RES-0002', title:'Nakata, M. (2007). The Cultural Interface', summary:'Explores the contested space where Indigenous and Western knowledges meet, challenging simple inclusion models and helping educators understand tension, power and agency in Indigenous education.', link:'https://ajie.atsis.uq.edu.au/ajie/article/view/464', pps:['PP1','PP2','PP3','PP4','PP7'], status:'Approved' },
+  { id:'RES-0003', title:'Ngarrngga — resources made by educators for educators with Indigenous Knowledge Experts', summary:'An Indigenous-led project at the University of Melbourne with free Years 3–10 curriculum resources and professional development to embed Aboriginal and Torres Strait Islander knowledges. Strongly linked to UNSW Progress for All Strategy and UDL 3.0.', link:'https://www.ngarrngga.org/', pps:['PP1','PP2','PP3','PP4','PP8','PP7'], status:'Approved' },
+  { id:'RES-0004', title:'Martin, K. L. (2008). Please Knock Before You Enter', summary:'A foundational text explaining Indigenous ways of knowing as relational, ethical and grounded in Country, kinship and responsibility. Essential for understanding Indigenous research and pedagogy.', link:'', pps:['PP1','PP2','PP3','PP4','PP5','PP7','PP8'], status:'Approved' },
+  { id:'RES-0005', title:'UDL for Indigenous Pedagogies', summary:'Explores how UDL principles intersect with Indigenous pedagogical approaches, offering practical strategies for embedding both frameworks in tertiary curriculum.', link:'https://ecampusontario.pressbooks.pub/universaldesign/chapter/6-4-indigenous-pedagogies/', pps:['PP4','PP2','PP1','PP3'], status:'Approved' },
+  { id:'RES-0006', title:'UDL Supports Indigenous Culture', summary:'Argues that UDL aligns with Indigenous pedagogies through its focus on inclusivity, relational learning, and responsiveness to learners, reflecting shared commitments to holistic, culturally grounded approaches to education.', link:'https://universaldesignaustralia.net.au/udl-supports-indigenous-culture/', pps:['PP1','PP2','PP4','PP7'], status:'Approved' },
+  { id:'RES-0007', title:'UDL 3.0 Align ChatGPT Bot', summary:'An expert UDL assistant to align curriculum, pedagogy and assessments with UDL 3.0, WCAG 2.1, AQF, and UNSW policy. Strategic, policy-centred and accessible advice tailored to Australian higher education.', link:'https://chatgpt.com/g/g-67c7d5620a4881918a628b61ec543ed4-udl-3-0-align', pps:['PP1','PP2','PP5','PP7'], status:'Approved' },
+  { id:'RES-0008', title:'Moodle Built-In Access GPT — Inclusive by Default', summary:'Helps educators design inclusive Moodle courses, translating WCAG and UDL into practical actions, improving accessibility, assessment clarity, cultural safety, and student experience in UNSW contexts.', link:'https://chatgpt.com/g/g-695df49d79f081918427cccf0d2fcc2e-moodle-built-in-access-gpt-inclusive-by-default', pps:['PP1','PP2','PP5','PP7','PP6'], status:'Approved' },
+  { id:'RES-0009', title:"Kit: Driven to Draft Your Learners' Success!", summary:'Helps educators design inclusive, accessible courses and assessments aligned to AQF and PLOs, with clear scaffolds, ethical AI guidance, and practical templates students can use confidently.', link:'https://chatgpt.com/g/g-68d0f905f18c819185de8a11aa79525f-kit-driven-to-draft-your-learners-success', pps:['PP1','PP2','PP5','PP6','PP7','PP8'], status:'Approved' },
+  { id:'RES-0010', title:'Rubrica — Your AI Friend for Designing Rubrics', summary:'Aligns tasks with learning outcomes, Bloom\'s and Fink\'s taxonomies, UDL 3.0 and policy. Creates clear criteria, scaffolded standards and feedback-ready descriptors that support equity, transparency and student agency.', link:'https://chatgpt.com/g/g-67fcc563ad9c81918e364713042d4f61-rubrica-your-ai-friend-for-designing-rubrics', pps:['PP1','PP2','PP5','PP7'], status:'Approved' },
+  { id:'RES-0011', title:'First Nexus UDL Guild Hands-On Workshop!', summary:'Workshop recap: Agustina revamped a course with UDL and won an award. Lou designed for real students with real barriers. Jon & Alvin built a tool that makes Moodle books smarter, faster, and more inclusive.', link:'https://teams.microsoft.com/l/meetingrecap?driveId=b%21AY6HLAFITEqsYqS3EkyJ7ErgQk_A0h1NkDuB-oO5uyrkywp9N7tvQId_0-6oEyPI', pps:['PP1','PP2','PP4','PP7','PP8'], status:'Approved' },
+  { id:'RES-0012', title:'UNFED Presentation August 2025 — Demystifying UDL 3.0', summary:'Conference presentation demystifying UDL 3.0 for practitioners across Australian higher education, delivered at UNFED 2025.', link:'https://unswbusiness.au.panopto.com/Panopto/Pages/Viewer.aspx?id=e3f4e277-e6b1-4e01-a611-b35b000b652e', pps:['PP1','PP2','PP8','PP7'], status:'Approved' },
+  { id:'RES-0013', title:'DIIU Forum 2025: Diversity in Disability Inclusive Research', summary:'Brings together researchers from across UNSW and beyond to share their unique approaches to disability inclusive research, with strong links to UDL and accessible pedagogy.', link:'https://www.youtube.com/watch?v=-8ge1zrX47A', pps:['PP1','PP3','PP8','PP7'], status:'Approved' },
+  { id:'RES-0014', title:'Education Designers Course Builder 2024', summary:'A platform offering curated best-practice examples to improve course materials. Grounded in Universal Design for Learning 3.0 and Human-Centered Design, it supports accessibility, inclusion, and strong pedagogical practice.', link:'https://moodle.telt.unsw.edu.au/course/view.php?id=87312', pps:['PP1','PP2','PP6','PP7','PP8'], status:'Approved' },
+  { id:'RES-0015', title:'How to Add Automatic Captions to a Video in Panopto', summary:'Step-by-step instructions for enabling automatic captions in Panopto, supporting accessible and inclusive video content aligned with UDL 3.0 representation principles.', link:'https://unsw.sharepoint.com/:w:/s/UNSWUDLGuild/IQA4PP7PriP1TYBE_OHSD_-5Aeh9siLHhRIZ3eH0Pm4jKuM', pps:['PP1','PP7'], status:'Approved' },
+  { id:'RES-0016', title:'Map-Mix-Tie — UDL-Driven Tutorial Design Model', summary:'This model addresses how to mobilise UDL as design principles in redesigning tutorials and improving students\' engagement, developed through the UNSW Academic Development & Assessment team.', link:'https://unsw.sharepoint.com/sites/ADA/SitePages/The%20Map-Mix-Tie%20Model.aspx', pps:['PP1','PP7','PP8','PP6'], status:'Approved' },
+];
+
+/* ── STATE ─────────────────────────────────────────────────────────── */
+let resources = [];
+let config = {};
+
+/* ── INIT ──────────────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  loadConfig();
+  loadResources();
+  renderPPCheckboxes();
+  applyFilters();
+});
+
+function loadResources() {
+  const stored = localStorage.getItem('udlguild_resources');
+  if (stored) {
+    try {
+      const parsed = JSON.parse(stored);
+      // Merge: seed as base, overlay stored additions/updates
+      const seedIds = new Set(SEED_RESOURCES.map(r => r.id));
+      const extras = parsed.filter(r => !seedIds.has(r.id));
+      resources = [...SEED_RESOURCES, ...extras];
+    } catch(e) {
+      resources = [...SEED_RESOURCES];
+    }
+  } else {
+    resources = [...SEED_RESOURCES];
+  }
+}
+
+function saveResources() {
+  const seedIds = new Set(SEED_RESOURCES.map(r => r.id));
+  const userAdded = resources.filter(r => !seedIds.has(r.id));
+  localStorage.setItem('udlguild_resources', JSON.stringify([...SEED_RESOURCES, ...userAdded]));
+}
+
+function loadConfig() {
+  const stored = localStorage.getItem('udlguild_config');
+  if (stored) {
+    try { config = JSON.parse(stored); } catch(e) { config = {}; }
+  }
+  if (config.getUrl) document.getElementById('spGetUrl').value = config.getUrl;
+  if (config.submitUrl) document.getElementById('spSubmitUrl').value = config.submitUrl;
+  if (config.approver) document.getElementById('spApprover').value = config.approver;
+  if (config.tableName) document.getElementById('spTableName').value = config.tableName;
+  if (config.siteUrl) document.getElementById('spSiteUrl').value = config.siteUrl;
+}
+
+function saveConfig() {
+  config = {
+    getUrl: document.getElementById('spGetUrl').value.trim(),
+    submitUrl: document.getElementById('spSubmitUrl').value.trim(),
+    approver: document.getElementById('spApprover').value.trim(),
+    tableName: document.getElementById('spTableName').value.trim(),
+    siteUrl: document.getElementById('spSiteUrl').value.trim(),
+  };
+  localStorage.setItem('udlguild_config', JSON.stringify(config));
+}
+
+/* ── SHAREPOINT ─────────────────────────────────────────────────────── */
+function toggleSP() {
+  const panel = document.getElementById('spPanel');
+  panel.classList.toggle('open');
+}
+
+async function loadFromSharePoint() {
+  const url = document.getElementById('spGetUrl').value.trim();
+  if (!url) {
+    showToast('⚠ Enter a GET Flow URL first');
+    return;
+  }
+  const btn = document.getElementById('spLoadBtn');
+  const status = document.getElementById('spStatus');
+  btn.textContent = 'Loading…';
+  btn.disabled = true;
+  status.textContent = '';
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const incoming = Array.isArray(data) ? data : (data.value || data.resources || []);
+    if (!incoming.length) throw new Error('Empty response');
+    // Merge incoming
+    incoming.forEach(item => {
+      const idx = resources.findIndex(r => r.id === item.ResourceID);
+      const parsed = {
+        id: item.ResourceID,
+        title: item.Title,
+        summary: item.Summary,
+        link: item.Link,
+        pps: parsePPs(item['UNSW PP Themes'] || ''),
+        status: item.Status,
+      };
+      if (idx >= 0) resources[idx] = parsed;
+      else resources.push(parsed);
+    });
+    saveResources();
+    applyFilters();
+    status.textContent = `✓ Loaded ${incoming.length} resources`;
+    showToast(`✓ Loaded ${incoming.length} resources from SharePoint`);
+  } catch(err) {
+    status.textContent = `✗ ${err.message}`;
+    showToast(`✗ Could not load from SharePoint: ${err.message}`);
+  } finally {
+    btn.textContent = 'Load from SharePoint';
+    btn.disabled = false;
+  }
+}
+
+function openSharePoint(e) {
+  const url = config.siteUrl || document.getElementById('spSiteUrl').value.trim();
+  if (url) {
+    e.preventDefault();
+    window.open(url, '_blank', 'noopener');
+  }
+}
+
+/* ── FILTER + RENDER ─────────────────────────────────────────────────── */
+function applyFilters() {
+  const pp = document.getElementById('ppFilter').value;
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+
+  // If no PP selected and no search query, hide everything
+  if (pp === 'all' && !q) {
+    renderBanner('all');
+    document.getElementById('resourceGrid').innerHTML = '';
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('selectPrompt').style.display = '';
+    document.getElementById('resultCount').innerHTML = '';
+    document.getElementById('searchWrapper').style.display = 'none';
+    return;
+  }
+
+  document.getElementById('selectPrompt').style.display = 'none';
+  document.getElementById('searchWrapper').style.display = '';
+
+  const filtered = resources.filter(r => {
+    if (r.status === 'Pending') return false;
+    const matchPP = pp === 'all' || r.pps.includes(pp);
+    const matchQ = !q || r.title.toLowerCase().includes(q) || r.summary.toLowerCase().includes(q);
+    return matchPP && matchQ;
+  });
+
+  const pending = resources.filter(r => r.status === 'Pending');
+
+  renderBanner(pp);
+  renderGrid([...filtered, ...pending.filter(p => q ? (p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q)) : true)]);
+  document.getElementById('resultCount').innerHTML =
+    `<strong>${filtered.length}</strong> resource${filtered.length !== 1 ? 's' : ''}${pending.length ? ` · <span style="color:var(--yellow)">${pending.length} pending</span>` : ''}`;
+}
+
+function renderBanner(pp) {
+  const banner = document.getElementById('ppBanner');
+  if (pp === 'all') { banner.style.display = 'none'; return; }
+  const def = PP_DEFINITIONS.find(p => p.code === pp);
+  if (!def) { banner.style.display = 'none'; return; }
+  banner.style.display = 'flex';
+  banner.innerHTML = `
+    <div class="pp-banner-code">${def.code}</div>
+    <div class="pp-banner-text">
+      <span class="pp-banner-label">Pedagogical Principle</span>
+      <span class="pp-banner-title">${def.full}</span>
+    </div>
+  `;
+}
+
+function renderGrid(list) {
+  const grid = document.getElementById('resourceGrid');
+  const empty = document.getElementById('emptyState');
+  if (!list.length) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.innerHTML = list.map((r, i) => renderCard(r, i)).join('');
+}
+
+function renderCard(r, idx) {
+  const tags = r.pps.map(pp => {
+    const def = PP_DEFINITIONS.find(p => p.code === pp);
+    const label = def ? `${pp} · ${def.short}` : pp;
+    return `<button class="pp-tag ${pp.toLowerCase()}" onclick="filterByPP('${pp}')" title="${def ? def.full : pp}" aria-label="Filter by ${pp}">${label}</button>`;
+  }).join('');
+
+  const hasLink = r.link && r.link.startsWith('http');
+  const linkHtml = hasLink
+    ? `<a class="card-link" href="${escHtml(r.link)}" target="_blank" rel="noopener noreferrer" aria-label="Open resource: ${escHtml(r.title)}">
+         Open Resource
+         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+       </a>`
+    : `<span class="card-link no-link">No link</span>`;
+
+  const statusBadge = r.status === 'Pending'
+    ? `<span class="status-badge pending">⏳ Pending Review</span>`
+    : `<span class="status-badge approved">✓ Approved</span>`;
+
+  return `
+    <article class="resource-card" role="listitem" style="animation-delay:${Math.min(idx * 30, 300)}ms">
+      <div class="card-accent" aria-hidden="true"></div>
+      <div class="card-body">
+        <span class="card-id">${escHtml(r.id)}</span>
+        <h2 class="card-title">${escHtml(r.title)}</h2>
+        <p class="card-summary">${escHtml(r.summary)}</p>
+        <div class="card-tags" role="group" aria-label="Pedagogical Principles">${tags}</div>
+      </div>
+      <div class="card-footer">
+        ${statusBadge}
+        ${linkHtml}
+      </div>
+    </article>
+  `;
+}
+
+function filterByPP(pp) {
+  document.getElementById('ppFilter').value = pp;
+  applyFilters();
+  document.getElementById('resourceGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ── MODAL ──────────────────────────────────────────────────────────── */
+function renderPPCheckboxes() {
+  const grid = document.getElementById('ppCheckboxGrid');
+  grid.innerHTML = PP_DEFINITIONS.map(pp => `
+    <label class="pp-checkbox-item" id="pp-item-${pp.code}">
+      <input type="checkbox" name="pp" value="${pp.code}" 
+             onchange="togglePPItem('${pp.code}', this.checked)"
+             aria-label="${pp.full}"/>
+      <span class="pp-checkbox-label">
+        <strong>${pp.code}</strong>${pp.short}
+      </span>
+    </label>
+  `).join('');
+}
+
+function togglePPItem(code, checked) {
+  const item = document.getElementById(`pp-item-${code}`);
+  if (checked) item.classList.add('checked');
+  else item.classList.remove('checked');
+}
+
+function openModal() {
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('newTitle').focus();
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  // Reset form
+  ['newTitle','newSummary','newLink','newSubmitter'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.querySelectorAll('#ppCheckboxGrid input[type="checkbox"]').forEach(cb => {
+    cb.checked = false;
+    const item = document.getElementById(`pp-item-${cb.value}`);
+    if (item) item.classList.remove('checked');
+  });
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+async function submitResource() {
+  const title = document.getElementById('newTitle').value.trim();
+  const summary = document.getElementById('newSummary').value.trim();
+  const link = document.getElementById('newLink').value.trim();
+  const submitter = document.getElementById('newSubmitter').value.trim();
+  const selectedPPs = [...document.querySelectorAll('#ppCheckboxGrid input:checked')].map(cb => cb.value);
+
+  // Validate
+  if (!title) { flashField('newTitle', 'Title is required'); return; }
+  if (!summary) { flashField('newSummary', 'Summary is required'); return; }
+  if (!submitter) { flashField('newSubmitter', 'Your name is required'); return; }
+  if (!selectedPPs.length) { showToast('⚠ Select at least one Pedagogical Principle'); return; }
+
+  const newResource = {
+    id: generateId(),
+    title,
+    summary,
+    link,
+    pps: selectedPPs,
+    status: 'Pending',
+    submitter,
+    submittedOn: new Date().toISOString().slice(0,10),
+  };
+
+  resources.push(newResource);
+  saveResources();
+
+  // Try to POST to SharePoint if URL is configured
+  const submitUrl = config.submitUrl || document.getElementById('spSubmitUrl').value.trim();
+  if (submitUrl) {
+    try {
+      await fetch(submitUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ResourceID: newResource.id,
+          Title: newResource.title,
+          Summary: newResource.summary,
+          Link: newResource.link,
+          'UNSW PP Themes': newResource.pps.join(';'),
+          Status: 'Pending',
+          'Submitted By': newResource.submitter,
+          'Submitted On': newResource.submittedOn,
+        })
+      });
+      showToast('✓ Submitted! Approvers have been notified via SharePoint.');
+    } catch(err) {
+      showToast('✓ Saved locally. Connect SharePoint to notify approvers.');
+    }
+  } else {
+    showToast('✓ Resource added locally. Configure SharePoint to enable approvals.');
+  }
+
+  closeModal();
+  applyFilters();
+}
+
+function flashField(id, msg) {
+  const el = document.getElementById(id);
+  el.style.borderColor = '#E4002B';
+  el.focus();
+  showToast(`⚠ ${msg}`);
+  setTimeout(() => { el.style.borderColor = ''; }, 2000);
+}
+
+/* ── UTILS ──────────────────────────────────────────────────────────── */
+function generateId() {
+  const max = Math.max(...resources.map(r => parseInt(r.id.replace('RES-','')) || 0), 16);
+  return `RES-${String(max + 1).padStart(4,'0')}`;
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  return str
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
